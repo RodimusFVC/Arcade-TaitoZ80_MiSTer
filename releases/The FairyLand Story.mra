@@ -1,0 +1,92 @@
+<misterromdescription>
+    <name>The FairyLand Story</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>The FairyLand Story</series>
+    <year>1985</year>
+    <manufacturer>Taito</manufacturer>
+    <category>Maze</category>
+
+    <setname>flstory</setname>
+    <parent>flstory</parent>
+    <mameversion>0289</mameversion>
+    <rbf>TaitoZ80</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>2-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>2</num_buttons>
+    <buttons names="Fire,Button 2,-,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,Select,Start,R,L"/>
+
+    <switches default="EC,00,F8">
+        <dip name="Bonus Life" bits="0,1" ids="30000 100000,30000 150000,50000 150000,70000 150000"/>
+        <dip name="Free Play" bits="2" ids="Off,On" values="1,0"/>
+        <dip name="Lives" bits="3,4" ids="3,4,5,Infinite (Cheat)" values="1,2,3,0"/>
+        <dip name="Debug Mode" bits="5" ids="Off,On" values="1,0"/>
+        <dip name="Flip Screen" bits="6" ids="Off,On" values="1,0"/>
+        <dip name="Cabinet" bits="7" ids="Upright,Cocktail" values="1,0"/>
+        <dip name="Coin A" bits="8,11" ids="9C/1C,8C/1C,7C/1C,6C/1C,5C/1C,4C/1C,3C/1C,2C/1C,1C/1C,1C/2C,1C/3C,1C/4C,1C/5C,1C/6C,1C/7C,1C/8C" values="15,14,13,12,11,10,9,8,0,1,2,3,4,5,6,7"/>
+        <dip name="Coin B" bits="12,15" ids="9C/1C,8C/1C,7C/1C,6C/1C,5C/1C,4C/1C,3C/1C,2C/1C,1C/1C,1C/2C,1C/3C,1C/4C,1C/5C,1C/6C,1C/7C,1C/8C" values="15,14,13,12,11,10,9,8,0,1,2,3,4,5,6,7"/>
+        <dip name="Allow Continue" bits="19" ids="No,Yes"/>
+        <dip name="Attract Animation" bits="20" ids="Off,On"/>
+        <dip name="Leave Off" bits="21" ids="Off,On" values="1,0"/>
+        <dip name="Invulnerability (Cheat)" bits="22" ids="Off,On" values="1,0"/>
+        <dip name="Coin Slots" bits="23" ids="1,2"/>
+    </switches>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="flstory.zip">
+        <part crc="f03fc969" name="cpu-a45.15"/>
+        <part crc="311aa82e" name="cpu-a45.16"/>
+        <part crc="a2b5d17d" name="cpu-a45.17"/>
+        <part repeat="0x44000">00</part>
+        <part crc="d58b201d" name="snd.22"/>
+        <part crc="25e7fd9d" name="snd.23"/>
+        <part repeat="0x24000">00</part>
+        <part crc="6f08f69e" name="vid-a45.18"/>
+        <part crc="dc856a75" name="vid-a45.06"/>
+        <part crc="d0b028ca" name="vid-a45.08"/>
+        <part crc="1b0edf34" name="vid-a45.20"/>
+        <part crc="2b572dc9" name="vid-a45.19"/>
+        <part crc="aa4b0762" name="vid-a45.07"/>
+        <part crc="8336be58" name="vid-a45.09"/>
+        <part crc="fc382bd1" name="vid-a45.21"/>
+        <part repeat="0x24000">00</part>
+        <part crc="7d2cdd9b" name="a45-20.mcu"/>
+    </rom>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            01 00 00 00 EC 00 F8 3F FF FF FF FF 00 01 02 80
+            80 80 80 80 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 13 14 16 15
+            11 12 00 00 05 06 03 04 00 00 00 00 0D 0E 0B 0C
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00
+        </part>
+    </rom>
+
+    <!-- Index 3: Hiscore -->
+    <rom index="3" md5="none">
+        <part>
+            09 04 E0 00 00 FF 00 02 00 02 00 01 11 11 00 00
+            00 00 E7 4E 00 23 00 44
+        </part>
+    </rom>
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="35"></nvram>
+
+    <remark>The FairyLand Story (Taito)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

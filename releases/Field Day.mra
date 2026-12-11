@@ -1,0 +1,110 @@
+<misterromdescription>
+    <name>Field Day</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Field Day</series>
+    <year>1984</year>
+    <manufacturer>Taito</manufacturer>
+    <category>Maze</category>
+
+    <setname>fieldday</setname>
+    <parent>fieldday</parent>
+    <mameversion>0289</mameversion>
+    <rbf>TaitoZ80</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>4 (simultaneous)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>3</num_buttons>
+    <buttons names="Fire,Button 2,Button 3,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,X,Select,Start,R,L"/>
+
+    <switches default="7F,00,FF">
+        <dip name="Free Play" bits="2" ids="Off,On" values="1,0"/>
+        <dip name="Cabinet" bits="7" ids="Upright,Cocktail"/>
+        <dip name="Difficulty" bits="0,1" ids="4 (Hard),3,2,1 (Easy)"/>
+        <dip name="Lives" bits="3" ids="1,2" values="1,0"/>
+        <dip name="Bonus Life" bits="4" ids="None,100000 200000" values="1,0"/>
+        <dip name="Players" bits="5" ids="1 Or 2,1 To 4" values="1,0"/>
+        <dip name="Flip Screen" bits="6" ids="Off,On" values="1,0"/>
+        <dip name="Coin A" bits="8,11" ids="9C/1C,8C/1C,7C/1C,6C/1C,5C/1C,4C/1C,3C/1C,2C/1C,1C/1C,1C/2C,1C/3C,1C/4C,1C/5C,1C/6C,1C/7C,1C/8C" values="15,14,13,12,11,10,9,8,0,1,2,3,4,5,6,7"/>
+        <dip name="Coin B" bits="12,15" ids="9C/1C,8C/1C,7C/1C,6C/1C,5C/1C,4C/1C,3C/1C,2C/1C,1C/1C,1C/2C,1C/3C,1C/4C,1C/5C,1C/6C,1C/7C,1C/8C" values="15,14,13,12,11,10,9,8,0,1,2,3,4,5,6,7"/>
+        <dip name="Coinage Display" bits="20" ids="Off,On"/>
+        <dip name="Year Display" bits="21" ids="Off,On"/>
+        <dip name="Coin Slots" bits="23" ids="1,2"/>
+        <dip name="Demo Sounds" bits="18" ids="Off,On"/>
+        <dip name="Freeze" bits="19" ids="Off,On" values="1,0"/>
+        <dip name="No Qualify (Cheat)" bits="22" ids="Off,On" values="1,0"/>
+    </switches>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="fieldday.zip">
+        <part crc="d59812e1" name="a17_44.bin"/>
+        <part crc="828bfb9a" name="a17_45.bin"/>
+        <part crc="2670cad3" name="a23_05.bin"/>
+        <part crc="737ce7de" name="a23_06.bin"/>
+        <part crc="ee2fb306" name="a23_07.bin" offset="0x0" length="0x2000"/>
+        <part repeat="0x6000">00</part>
+        <part crc="ee2fb306" name="a23_07.bin" offset="0x0" length="0x2000"/>
+        <part crc="1ed2f1ad" name="a23_08.bin"/>
+        <part repeat="0x3C000">00</part>
+        <part crc="6bac6b7f" name="a17_24.bin"/>
+        <part crc="570b90b1" name="a17_25.bin"/>
+        <part crc="7a8ea7f4" name="a17_26.bin"/>
+        <part crc="e10594d9" name="a17_27.bin"/>
+        <part crc="1a4d1dae" name="a17_28.bin"/>
+        <part crc="3c540007" name="a17_29.bin"/>
+        <part repeat="0x1C000">00</part>
+        <part crc="e3dd51f7" name="a17_36.bin"/>
+        <part crc="1623f71f" name="a17_37.bin"/>
+        <part crc="ca9f74db" name="a17_38.bin"/>
+        <part crc="fb6c667c" name="a17_39.bin"/>
+        <part repeat="0x18000">00</part>
+        <part crc="1e430be5" name="a23_09.bin"/>
+        <part crc="ee2e54f0" name="a23_10.bin"/>
+        <part crc="6d37f15c" name="a23_11.bin"/>
+        <part crc="86da42d2" name="a23_12.bin"/>
+        <part repeat="0x18000">00</part>
+        <part crc="9df472b7" name="a17-15.10v"/>
+        <part crc="3bf1ff5f" name="a17-16.8v"/>
+        <part crc="c42ae956" name="a17-17.9v"/>
+        <part crc="3023a1da" name="a17-18.23v"/>
+        <part repeat="0x3000">00</part>
+        <part crc="a686894d" name="a17_14.bin"/>
+    </rom>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            04 00 00 02 7F 00 FF F3 FF FF FF FF 00 01 02 80
+            80 80 80 80 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 14 13 00 00 00 00 00 00 00 00 11 12
+            00 00 16 15 0F 06 05 07 55 56 0E 0D 4E 45 44 46
+            00 00 4D 4C 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00
+        </part>
+    </rom>
+
+    <!-- Index 3: Hiscore -->
+    <rom index="3" md5="none">
+        <part>
+            00 93 60 00 00 FF 00 02 00 02 00 01 11 11 00 00
+            00 00 C0 0D 05 36 48 11
+            00 00 A1 90 00 01 03 03
+        </part>
+    </rom>
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="1335"></nvram>
+
+    <remark>Field Day (Taito)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

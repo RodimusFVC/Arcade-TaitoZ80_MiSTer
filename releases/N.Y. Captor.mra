@@ -1,0 +1,100 @@
+<misterromdescription>
+    <name>N.Y. Captor</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>N.Y. Captor</series>
+    <year>1985</year>
+    <manufacturer>Taito</manufacturer>
+    <category>Maze</category>
+
+    <setname>nycaptor</setname>
+    <parent>nycaptor</parent>
+    <mameversion>0289</mameversion>
+    <rbf>TaitoZ80</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>1</num_buttons>
+    <buttons names="Fire,-,-,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,Select,Start,R,L"/>
+
+    <switches default="BF,00,FB">
+        <dip name="Bonus Life" bits="0,1" ids="20k 80k 80k+,50k 150k 200k+,100k 300k 300k+,150k 300k 300k+" values="2,3,1,0"/>
+        <dip name="Infinite Bullets" bits="2" ids="Off,On" values="1,0"/>
+        <dip name="Lives" bits="3,4" ids="1,2,3,5" values="1,0,3,2"/>
+        <dip name="Free Play" bits="5" ids="Off,On" values="1,0"/>
+        <dip name="Allow Continue" bits="6" ids="Off,On" values="1,0"/>
+        <dip name="Demo Sounds" bits="7" ids="Off,On"/>
+        <dip name="Coin A" bits="8,11" ids="9C/1C,8C/1C,7C/1C,6C/1C,5C/1C,4C/1C,3C/1C,2C/1C,1C/1C,1C/2C,1C/3C,1C/4C,1C/5C,1C/6C,1C/7C,1C/8C" values="15,14,13,12,11,10,9,8,0,1,2,3,4,5,6,7"/>
+        <dip name="Coin B" bits="12,15" ids="9C/1C,8C/1C,7C/1C,6C/1C,5C/1C,4C/1C,3C/1C,2C/1C,1C/1C,1C/2C,1C/3C,1C/4C,1C/5C,1C/6C,1C/7C,1C/8C" values="15,14,13,12,11,10,9,8,0,1,2,3,4,5,6,7"/>
+        <dip name="Freeze" bits="16" ids="Off,On" values="1,0"/>
+        <dip name="Training Spot" bits="17" ids="No,Yes"/>
+        <dip name="Difficulty" bits="18,19" ids="Easy,Normal,Hard,Hardest" values="3,2,1,0"/>
+        <dip name="Coinage Display" bits="20" ids="No,Yes"/>
+        <dip name="Reset Damage" bits="21" ids="Every Stage,Every 4 Stages" values="1,0"/>
+        <dip name="No Hit (Cheat)" bits="22" ids="Off,On" values="1,0"/>
+        <dip name="Coin Slots" bits="23" ids="1,2"/>
+    </switches>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="nycaptor.zip">
+        <part crc="33d971a3" name="a50_04"/>
+        <part crc="8557fa44" name="a50_03"/>
+        <part repeat="0x8000">00</part>
+        <part crc="9697b898" name="a50_02"/>
+        <part crc="0965f84a" name="a50_01"/>
+        <part repeat="0x38000">00</part>
+        <part crc="f8a604e5" name="a50_15"/>
+        <part crc="fc24e11d" name="a50_16"/>
+        <part repeat="0x8000">00</part>
+        <part crc="7796655a" name="a50_05-2"/>
+        <part crc="450d6783" name="a50_06"/>
+        <part repeat="0x10000">00</part>
+        <part crc="b3b330cf" name="a50_07"/>
+        <part crc="22e2232e" name="a50_09"/>
+        <part crc="2c04ad4f" name="a50_11"/>
+        <part crc="9940e78d" name="a50_13"/>
+        <part crc="3c31be14" name="a50_08"/>
+        <part crc="ce84dc5a" name="a50_10"/>
+        <part crc="3fb4cfa3" name="a50_12"/>
+        <part crc="24b2f1bf" name="a50_14"/>
+        <part repeat="0x24000">00</part>
+        <part crc="69fe08dc" name="a50_17"/>
+    </rom>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            08 00 00 00 BF 00 FB CF FF FF FF FF 00 01 02 80
+            80 80 80 80 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 13 00 16 15
+            11 12 00 00 05 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00
+        </part>
+    </rom>
+
+    <!-- Index 3: Hiscore -->
+    <rom index="3" md5="none">
+        <part>
+            02 59 C8 00 00 FF 00 02 00 02 00 01 11 11 00 00
+            00 00 E1 DA 00 28 00 4E
+            00 00 E1 88 00 03 00 00
+        </part>
+    </rom>
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="43"></nvram>
+
+    <remark>N.Y. Captor (Rev 2) (Taito)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

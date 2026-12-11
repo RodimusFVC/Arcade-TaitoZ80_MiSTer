@@ -1,0 +1,103 @@
+<misterromdescription>
+    <name>Storming Party / Riku Kai Kuu Saizensen (Set 1)</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>yes</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Land Sea Air Squad / Riku Kai Kuu Saizensen</series>
+    <year>1986</year>
+    <manufacturer>bootleg</manufacturer>
+    <category>Maze</category>
+
+    <setname>storming</setname>
+    <parent>lsasquad</parent>
+    <mameversion>0289</mameversion>
+    <rbf>TaitoZ80</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>vertical (ccw)</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>2</num_buttons>
+    <buttons names="Fire,Button 2,-,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,Select,Start,R,L"/>
+
+    <switches default="FE,7F,FF">
+        <dip name="Cabinet" bits="0" ids="Upright,Cocktail"/>
+        <dip name="Flip Screen" bits="1" ids="Off,On" values="1,0"/>
+        <dip name="Service Mode" bits="2" ids="Off,On" values="1,0"/>
+        <dip name="Demo Sounds" bits="3" ids="Off,On"/>
+        <dip name="Coin A" bits="4,5" ids="2C/1C,1C/1C,2C/3C,1C/2C" values="1,3,0,2"/>
+        <dip name="Coin B" bits="6,7" ids="2C/1C,1C/1C,2C/3C,1C/2C" values="1,3,0,2"/>
+        <dip name="Difficulty" bits="8,9" ids="Easy,Medium,Hard,Hardest" values="2,3,1,0"/>
+        <dip name="Bonus Life" bits="10,11" ids="50000 100000,80000 150000,100000 200000,150000 300000" values="2,3,1,0"/>
+        <dip name="Lives" bits="12,13" ids="1,3,4,5" values="0,3,1,2"/>
+        <dip name="Allow Continue" bits="14" ids="No,Yes"/>
+        <dip name="Language" bits="15" ids="English,Japanese"/>
+        <dip name="Freeze" bits="16" ids="Off,On" values="1,0"/>
+        <dip name="Unknown" bits="17" ids="Off,On" values="1,0"/>
+        <dip name="Invulnerability (Cheat)" bits="18" ids="Off,On" values="1,0"/>
+        <dip name="Unknown" bits="19" ids="Off,On" values="1,0"/>
+        <dip name="Unknown" bits="20" ids="Off,On" values="1,0"/>
+        <dip name="Unknown" bits="21" ids="Off,On" values="1,0"/>
+        <dip name="Unknown" bits="22" ids="Off,On" values="1,0"/>
+        <dip name="Unknown" bits="23" ids="Off,On" values="1,0"/>
+    </switches>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="storming.zip|lsasquad.zip">
+        <part crc="07e6bc61" name="stpartyj.001"/>
+        <part crc="1c7fe5d5" name="stpartyj.002" offset="0x0" length="0x6000"/>
+        <part crc="1c7fe5d5" name="stpartyj.002" offset="0x6000" length="0x2000"/>
+        <part crc="159f23a6" name="stpartyj.003"/>
+        <part repeat="0x38000">00</part>
+        <part crc="c238406a" name="a64-04.44"/>
+        <part repeat="0x20000">00</part>
+        <part crc="bb4f1b37" name="a64-10.27"/>
+        <part crc="8ee2443b" name="stpartyj.009"/>
+        <part crc="a3bbc0b3" name="a64-11.40"/>
+        <part crc="f342d42f" name="stpartyj.011"/>
+        <part crc="a72e2041" name="a64-14.2"/>
+        <part crc="05206333" name="a64-16.3"/>
+        <part crc="01ed5851" name="a64-15.25"/>
+        <part crc="6eaf3735" name="a64-17.26"/>
+        <part crc="82802bbb" name="a64-07.22" offset="0x0" length="0x200"/>
+        <part crc="aa9e1dbd" name="a64-08.23" offset="0x0" length="0x200"/>
+        <part crc="dca86295" name="a64-09.24" offset="0x0" length="0x200"/>
+        <part repeat="0x200">00</part>
+        <part crc="7ced30ba" name="a64-06.9"/>
+    </rom>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            07 10 00 01 FE 7F FF FF FF FF FF FF 00 01 02 80
+            80 80 80 80 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 11 12
+            00 00 00 00 03 04 02 01 05 06 00 00 0B 0C 0A 09
+            0D 0E 00 00 00 00 00 00 13 14 00 00 00 00 00 00
+            16 15 00 00
+        </part>
+    </rom>
+
+    <!-- Index 3: Hiscore -->
+    <rom index="3" md5="none">
+        <part>
+            02 66 10 00 00 FF 00 02 00 02 00 01 11 11 00 00
+            00 00 A8 14 00 03 00 01
+            00 00 A4 6C 00 70 69 00
+            00 00 D7 54 00 0D 20 30
+        </part>
+    </rom>
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="128"></nvram>
+
+    <remark>Storming Party / Riku Kai Kuu Saizensen (Set 1) (Bootleg)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

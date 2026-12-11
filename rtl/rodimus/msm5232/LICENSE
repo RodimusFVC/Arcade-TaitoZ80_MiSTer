@@ -1,0 +1,23 @@
+Copyright (C) 2026 Rodimus
+
+msm5232: OKI MSM5232 tone generator in SystemVerilog, own design from the behaviour of the MAME model.
+
+Upstream attribution
+--------------------
+  rtl/msm5232.sv (behaviour, arithmetic, pitch ROM), verify/gen_tables.*, verify/ref_msm5232.h
+    derived from : MAME src/devices/sound/msm5232.cpp, msm5232.h
+    authors      : Jarek Burczynski, Hiromitsu Shioya (MAME copyright-holders)
+    license      : GPL-2.0-or-later
+  verify/mame/*: unmodified copies of the MAME files used (each keeps its own header; GPL-2.0-or-later)
+  verify/shim/*: stand-ins for MAME's emulator API (ours)
+
+Because the MAME source this chip reproduces is licensed GPL-2.0-or-later, everything in this chip folder is
+distributed under the GNU General Public License, version 2 or (at your option) any later version.
+
+  This program is free software; you can redistribute it and/or modify it under the terms of the GNU General
+  Public License as published by the Free Software Foundation; either version 2 of the License, or (at your
+  option) any later version.
+
+  This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the
+  implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for
+  more details: https://www.gnu.org/licenses/old-licenses/gpl-2.0.html

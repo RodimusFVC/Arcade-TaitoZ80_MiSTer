@@ -1,0 +1,83 @@
+<misterromdescription>
+    <name>Forty-Love (Bootleg)</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>yes</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Forty-Love</series>
+    <year>1984</year>
+    <manufacturer>bootleg</manufacturer>
+    <category>Maze</category>
+
+    <setname>40lovebl</setname>
+    <parent>40love</parent>
+    <mameversion>0289</mameversion>
+    <rbf>TaitoZ80</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>4-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>3</num_buttons>
+    <buttons names="P1 Stroke Button,P1 Lob Button,P1 Stance Change Button,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,X,Select,Start,R,L"/>
+
+    <switches default="3F,00,FF">
+        <dip name="Free Play" bits="2" ids="Off,On" values="1,0"/>
+        <dip name="Lives" bits="3,4" ids="1,3,5,6" values="0,3,2,1"/>
+        <dip name="Flip Screen" bits="6" ids="Off,On"/>
+        <dip name="Cabinet" bits="7" ids="Upright,Cocktail"/>
+        <dip name="Coin A" bits="8,11" ids="9C/1C,8C/1C,7C/1C,6C/1C,5C/1C,4C/1C,3C/1C,2C/1C,1C/1C,1C/2C,1C/3C,1C/4C,1C/5C,1C/6C,1C/7C,1C/8C" values="15,14,13,12,11,10,9,8,0,1,2,3,4,5,6,7"/>
+        <dip name="Coin B" bits="12,15" ids="9C/1C,8C/1C,7C/1C,6C/1C,5C/1C,4C/1C,3C/1C,2C/1C,1C/1C,1C/2C,1C/3C,1C/4C,1C/5C,1C/6C,1C/7C,1C/8C" values="15,14,13,12,11,10,9,8,0,1,2,3,4,5,6,7"/>
+        <dip name="Coinage Display" bits="20" ids="Off,On"/>
+        <dip name="Year Display" bits="21" ids="Off,On"/>
+        <dip name="Player Always Wins (Cheat)" bits="22" ids="Off,On" values="1,0"/>
+        <dip name="Coin Slots" bits="23" ids="1,2"/>
+    </switches>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="40lovebl.zip|40love.zip">
+        <part crc="245d1608" name="t1-27128.bin"/>
+        <part crc="4c569e4d" name="t2-27128.bin"/>
+        <part repeat="0x8000">00</part>
+        <part crc="dbc0049d" name="t3-27128.bin"/>
+        <part repeat="0x3C000">00</part>
+        <part crc="2fc42ee1" name="t8-2764.bin"/>
+        <part crc="3a75abce" name="t9-2764.bin"/>
+        <part crc="393c4b5b" name="t10-2764.bin"/>
+        <part crc="11b2c6d2" name="t11-2764.bin"/>
+        <part crc="f7afd475" name="t12-2764.bin"/>
+        <part crc="e806630f" name="t13-2764.bin"/>
+        <part repeat="0x1C000">00</part>
+        <part crc="529a7489" name="t4-27128.bin"/>
+        <part crc="7017e5f1" name="t5-27128.bin"/>
+        <part repeat="0x18000">00</part>
+        <part crc="47634aeb" name="t6-27128.bin"/>
+        <part crc="c9df701b" name="t7-27128.bin"/>
+        <part repeat="0x18000">00</part>
+        <part crc="55e38cc7" name="82s137-1.bin"/>
+        <part crc="13997e20" name="82s137-3.bin"/>
+        <part crc="5031f2f3" name="82s137-2.bin"/>
+        <part crc="78697c0f" name="82s137-4.bin"/>
+    </rom>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            04 01 00 01 3F 00 FF F3 FF FF FF FF 00 01 02 80
+            80 80 80 80 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 11 12
+            13 14 16 15 03 04 02 01 07 06 00 05 0B 0C 0A 09
+            0F 0E 00 0D 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00
+        </part>
+    </rom>
+
+    <remark>Forty-Love (Bootleg)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

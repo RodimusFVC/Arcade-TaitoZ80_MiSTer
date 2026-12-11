@@ -1,0 +1,83 @@
+<misterromdescription>
+    <name>Metal Soldier Isaac II</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Metal Soldier Isaac II</series>
+    <year>1985</year>
+    <manufacturer>Taito</manufacturer>
+    <category>Maze</category>
+
+    <setname>msisaac</setname>
+    <parent>msisaac</parent>
+    <mameversion>0289</mameversion>
+    <rbf>TaitoZ80</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>vertical (ccw)</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>2</num_buttons>
+    <buttons names="Fire,Button 2,-,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,Select,Start,R,L"/>
+
+    <switches default="14,00,84">
+        <dip name="DSW1 Unknown 0" bits="0" ids="Off,On"/>
+        <dip name="DSW1 Unknown 1" bits="1" ids="Off,On"/>
+        <dip name="Free Play" bits="2" ids="Off,On" values="1,0"/>
+        <dip name="Lives" bits="3,4" ids="1,2,3,4"/>
+        <dip name="DSW1 Unknown 5" bits="5" ids="Off,On"/>
+        <dip name="DSW1 Unknown 6" bits="6" ids="Off,On"/>
+        <dip name="DSW1 Unknown 7" bits="7" ids="Off,On"/>
+        <dip name="Coin A" bits="8,11" ids="9C/1C,8C/1C,7C/1C,6C/1C,5C/1C,4C/1C,3C/1C,2C/1C,1C/1C,1C/2C,1C/3C,1C/4C,1C/5C,1C/6C,1C/7C,1C/8C" values="15,14,13,12,11,10,9,8,0,1,2,3,4,5,6,7"/>
+        <dip name="Coin B" bits="12,15" ids="9C/1C,8C/1C,7C/1C,6C/1C,5C/1C,4C/1C,3C/1C,2C/1C,1C/1C,1C/2C,1C/3C,1C/4C,1C/5C,1C/6C,1C/7C,1C/8C" values="15,14,13,12,11,10,9,8,0,1,2,3,4,5,6,7"/>
+        <dip name="Demo Sounds" bits="16" ids="Off,On" values="1,0"/>
+        <dip name="DSW3 Unknown 1" bits="17" ids="00,02"/>
+        <dip name="Invulnerability (Cheat)" bits="18" ids="Off,On" values="1,0"/>
+        <dip name="DSW3 Unknown 3" bits="19" ids="00,08"/>
+        <dip name="Copyright Notice" bits="20,21" ids="(C) 1985 Taito Corporation,(C) Taito Corporation,(C) Taito Corp. MCMLXXXV,(C) Taito Corporation"/>
+        <dip name="Coinage Display" bits="22" ids="Insert Coin,Coins/Credits" values="1,0"/>
+        <dip name="Coinage" bits="23" ids="A and B,A only" values="1,0"/>
+    </switches>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="msisaac.zip">
+        <part crc="40819334" name="a34_11.bin"/>
+        <part crc="4c50b298" name="a34_12.bin"/>
+        <part crc="2e2b09b3" name="a34_13.bin"/>
+        <part crc="a2c53dc1" name="a34_10.bin"/>
+        <part repeat="0x42000">00</part>
+        <part crc="545e45e7" name="a34_01.bin"/>
+        <part repeat="0x24000">00</part>
+        <part crc="50da1a81" name="a34_02.bin"/>
+        <part crc="728a549e" name="a34_03.bin"/>
+        <part crc="e7d19f1c" name="a34_04.bin"/>
+        <part crc="bed2107d" name="a34_05.bin"/>
+        <part repeat="0x18000">00</part>
+        <part crc="4ec71687" name="a34_06.bin"/>
+        <part crc="24922abf" name="a34_07.bin"/>
+        <part crc="3ddbf4c0" name="a34_08.bin"/>
+        <part crc="23eb089d" name="a34_09.bin"/>
+    </rom>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            02 10 00 03 14 00 84 08 FF FF FF FF 00 01 02 80
+            80 80 80 80 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 13 14 00 15
+            11 12 00 00 05 06 03 04 02 01 00 00 0D 0E 0B 0C
+            0A 09 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00
+        </part>
+    </rom>
+
+    <remark>Metal Soldier Isaac II (Taito)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

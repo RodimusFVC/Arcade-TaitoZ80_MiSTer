@@ -1,0 +1,103 @@
+<misterromdescription>
+    <name>The Undoukai (Japan)</name>
+    <region>Japan</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Field Day</series>
+    <year>1984</year>
+    <manufacturer>Taito</manufacturer>
+    <category>Maze</category>
+
+    <setname>undoukai</setname>
+    <parent>fieldday</parent>
+    <mameversion>0289</mameversion>
+    <rbf>TaitoZ80</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>4 (simultaneous)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>3</num_buttons>
+    <buttons names="Fire,Button 2,Button 3,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,X,Select,Start,R,L"/>
+
+    <switches default="7F,00,FF">
+        <dip name="Free Play" bits="2" ids="Off,On" values="1,0"/>
+        <dip name="Cabinet" bits="7" ids="Upright,Cocktail"/>
+        <dip name="Difficulty" bits="0,1" ids="4 (Hard),3,2,1 (Easy)"/>
+        <dip name="Lives" bits="3" ids="1,2" values="1,0"/>
+        <dip name="Bonus Life" bits="4" ids="None,100000 200000" values="1,0"/>
+        <dip name="Players" bits="5" ids="1 Or 2,1 To 4" values="1,0"/>
+        <dip name="Flip Screen" bits="6" ids="Off,On" values="1,0"/>
+        <dip name="Coin A" bits="8,11" ids="9C/1C,8C/1C,7C/1C,6C/1C,5C/1C,4C/1C,3C/1C,2C/1C,1C/1C,1C/2C,1C/3C,1C/4C,1C/5C,1C/6C,1C/7C,1C/8C" values="15,14,13,12,11,10,9,8,0,1,2,3,4,5,6,7"/>
+        <dip name="Coin B" bits="12,15" ids="9C/1C,8C/1C,7C/1C,6C/1C,5C/1C,4C/1C,3C/1C,2C/1C,1C/1C,1C/2C,1C/3C,1C/4C,1C/5C,1C/6C,1C/7C,1C/8C" values="15,14,13,12,11,10,9,8,0,1,2,3,4,5,6,7"/>
+        <dip name="Coinage Display" bits="20" ids="Off,On"/>
+        <dip name="Year Display" bits="21" ids="Off,On"/>
+        <dip name="Coin Slots" bits="23" ids="1,2"/>
+        <dip name="Demo Sounds" bits="18" ids="Off,On"/>
+        <dip name="Freeze" bits="19" ids="Off,On" values="1,0"/>
+        <dip name="No Qualify (Cheat)" bits="22" ids="Off,On" values="1,0"/>
+    </switches>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="undoukai.zip|fieldday.zip">
+        <part crc="6ce324d9" name="a17-01.70c"/>
+        <part crc="055c7ef1" name="a17-02.71c"/>
+        <part crc="9034a5c5" name="a17-03.72c" offset="0x0" length="0x2000"/>
+        <part repeat="0x6000">00</part>
+        <part crc="9034a5c5" name="a17-03.72c" offset="0x0" length="0x4000"/>
+        <part repeat="0x3C000">00</part>
+        <part crc="2545aa0e" name="a17-08.8s"/>
+        <part crc="57e2cdbb" name="a17-09.9s"/>
+        <part crc="38a288fe" name="a17-10.10s"/>
+        <part crc="036d6969" name="a17-11.37s"/>
+        <part crc="cb7e6dcd" name="a17-12.38s"/>
+        <part crc="0a40930e" name="a17-13.39s"/>
+        <part repeat="0x1C000">00</part>
+        <part crc="84dabee2" name="a17-04.18v"/>
+        <part crc="10bf3451" name="a17-05.19v"/>
+        <part repeat="0x18000">00</part>
+        <part crc="50f28ad9" name="a17-06.59v"/>
+        <part crc="7a4b4238" name="a17-07.60v"/>
+        <part repeat="0x18000">00</part>
+        <part crc="9df472b7" name="a17-15.10v"/>
+        <part crc="3bf1ff5f" name="a17-16.8v"/>
+        <part crc="c42ae956" name="a17-17.9v"/>
+        <part crc="3023a1da" name="a17-18.23v"/>
+        <part repeat="0x3000">00</part>
+        <part crc="a686894d" name="a17_14.bin"/>
+    </rom>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            04 00 00 02 7F 00 FF F3 FF FF FF FF 00 01 02 80
+            80 80 80 80 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 14 13 00 00 00 00 00 00 00 00 11 12
+            00 00 16 15 0F 06 05 07 55 56 0E 0D 4E 45 44 46
+            00 00 4D 4C 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00
+        </part>
+    </rom>
+
+    <!-- Index 3: Hiscore -->
+    <rom index="3" md5="none">
+        <part>
+            00 93 60 00 00 FF 00 02 00 02 00 01 11 11 00 00
+            00 00 C0 0D 05 36 48 11
+            00 00 A1 90 00 01 03 03
+        </part>
+    </rom>
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="1335"></nvram>
+
+    <remark>The Undoukai (Japan) (Taito)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

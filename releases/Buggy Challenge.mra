@@ -1,0 +1,97 @@
+<misterromdescription>
+    <name>Buggy Challenge</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Buggy Challenge</series>
+    <year>1984</year>
+    <manufacturer>Taito</manufacturer>
+    <category>Maze</category>
+
+    <setname>buggychl</setname>
+    <parent>buggychl</parent>
+    <mameversion>0289</mameversion>
+    <rbf>TaitoZ80</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>vertical (ccw)</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>2</num_buttons>
+    <buttons names="Gas,P1 Gear Shift,-,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,Select,Start,R,L"/>
+
+    <switches default="FF,00,FF">
+        <dip name="Game Over Bonus" bits="0,1" ids="2000/1000/50,1000/500/30,500/200/10,None" values="3,2,1,0"/>
+        <dip name="Free Play" bits="2" ids="Off,On" values="1,0"/>
+        <dip name="Difficulty" bits="3,4" ids="Easy,Normal,Hard,Hardest" values="3,2,1,0"/>
+        <dip name="Service Mode" bits="5" ids="Off,On" values="1,0"/>
+        <dip name="Flip Screen" bits="6" ids="Off,On" values="1,0"/>
+        <dip name="Coin A" bits="8,11" ids="9C/1C,8C/1C,7C/1C,6C/1C,5C/1C,4C/1C,3C/1C,2C/1C,1C/1C,1C/2C,1C/3C,1C/4C,1C/5C,1C/6C,1C/7C,1C/8C" values="15,14,13,12,11,10,9,8,0,1,2,3,4,5,6,7"/>
+        <dip name="Coin B" bits="12,15" ids="9C/1C,8C/1C,7C/1C,6C/1C,5C/1C,4C/1C,3C/1C,2C/1C,1C/1C,1C/2C,1C/3C,1C/4C,1C/5C,1C/6C,1C/7C,1C/8C" values="15,14,13,12,11,10,9,8,0,1,2,3,4,5,6,7"/>
+        <dip name="Start button needed" bits="16" ids="No,Yes"/>
+        <dip name="Fuel loss (Cheat)" bits="18" ids="Normal,Crash only" values="1,0"/>
+        <dip name="Coinage Display" bits="20" ids="No,Yes"/>
+        <dip name="Year Display" bits="21" ids="No,Yes"/>
+        <dip name="Invulnerability (Cheat)" bits="22" ids="Off,On" values="1,0"/>
+        <dip name="Coin Slots" bits="23" ids="1,2"/>
+    </switches>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="buggychl.zip">
+        <part crc="16445a6a" name="a22-04-2.23"/>
+        <part crc="d57430b2" name="a22-05-2.22"/>
+        <part repeat="0x8000">00</part>
+        <part crc="af3b7554" name="a22-01.3"/>
+        <part crc="b8a645fb" name="a22-02.2"/>
+        <part crc="5f45d469" name="a22-03.1"/>
+        <part repeat="0x34000">00</part>
+        <part crc="1e7f841f" name="a22-24.28"/>
+        <part repeat="0x44000">00</part>
+        <part crc="1df91b17" name="a22-06.111"/>
+        <part crc="2f0ab9b7" name="a22-07.110"/>
+        <part crc="49cb2134" name="a22-08.109"/>
+        <part crc="e682e200" name="a22-09.108"/>
+        <part crc="653b7e25" name="a22-10.107"/>
+        <part crc="8057b55c" name="a22-11.106"/>
+        <part crc="8b365b24" name="a22-12.105"/>
+        <part crc="2c6d68fe" name="a22-13.104"/>
+        <part crc="a450b3ef" name="a22-14.59"/>
+        <part crc="337a0c14" name="a22-15.115"/>
+        <part crc="337a0c14" name="a22-16.116"/>
+        <part crc="06a71df0" name="a22-19.31"/>
+    </rom>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            06 10 00 00 FF 00 FF 00 00 FF FF FF 00 01 02 80
+            80 80 80 80 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 13 00 00 06
+            16 00 00 00 11 12 16 15 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00
+        </part>
+    </rom>
+
+    <!-- Index 3: Hiscore -->
+    <rom index="3" md5="none">
+        <part>
+            00 7A D0 00 00 FF 00 02 00 02 00 01 11 11 00 00
+            00 00 88 14 04 EC 04 00
+            00 00 80 E1 00 01 04 04
+        </part>
+    </rom>
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="1261"></nvram>
+
+    <remark>Buggy Challenge (Taito)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

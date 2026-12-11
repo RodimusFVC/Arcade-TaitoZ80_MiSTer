@@ -1,0 +1,98 @@
+<misterromdescription>
+    <name>Onna Sanshirou - Typhoon Gal</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Onna Sanshirou - Typhoon Gal</series>
+    <year>1985</year>
+    <manufacturer>Taito</manufacturer>
+    <category>Maze</category>
+
+    <setname>onna34ro</setname>
+    <parent>onna34ro</parent>
+    <mameversion>0289</mameversion>
+    <rbf>TaitoZ80</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>2</num_buttons>
+    <buttons names="Fire,Button 2,-,-,Coin,Start 1P,Start 2P,Pause,-,-,Rack Test" default="A,B,Select,Start,R,L"/>
+
+    <switches default="C0,00,80">
+        <dip name="Bonus Life" bits="0,1" ids="200000 200000,200000 300000,100000 200000,200000 100000"/>
+        <dip name="Free Play" bits="2" ids="Off,On"/>
+        <dip name="Lives" bits="3,4" ids="1,2,3,Endless (Cheat)" values="2,1,0,3"/>
+        <dip name="Unknown" bits="5" ids="Off,On" values="1,0"/>
+        <dip name="Flip Screen" bits="6" ids="Off,On" values="1,0"/>
+        <dip name="Cabinet" bits="7" ids="Upright,Cocktail" values="1,0"/>
+        <dip name="Coin A" bits="8,11" ids="9C/1C,8C/1C,7C/1C,6C/1C,5C/1C,4C/1C,3C/1C,2C/1C,1C/1C,1C/2C,1C/3C,1C/4C,1C/5C,1C/6C,1C/7C,1C/8C" values="15,14,13,12,11,10,9,8,0,1,2,3,4,5,6,7"/>
+        <dip name="Coin B" bits="12,15" ids="9C/1C,8C/1C,7C/1C,6C/1C,5C/1C,4C/1C,3C/1C,2C/1C,1C/1C,1C/2C,1C/3C,1C/4C,1C/5C,1C/6C,1C/7C,1C/8C" values="15,14,13,12,11,10,9,8,0,1,2,3,4,5,6,7"/>
+        <dip name="Invulnerability (Cheat)" bits="16" ids="Off,On"/>
+        <dip name="Rack Test" bits="17" ids="Off,On"/>
+        <dip name="Unknown" bits="18" ids="Off,On" values="1,0"/>
+        <dip name="Freeze" bits="19" ids="Off,On"/>
+        <dip name="Coinage Display" bits="20" ids="Off,On" values="1,0"/>
+        <dip name="Difficulty" bits="21,22" ids="Easy,Normal,Difficult,Very Difficult" values="1,0,2,3"/>
+        <dip name="Coinage" bits="23" ids="A and B,A only" values="1,0"/>
+    </switches>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="onna34ro.zip">
+        <part crc="ffddcb02" name="a52-01-1.40c"/>
+        <part crc="da97150d" name="a52-02-1.41c"/>
+        <part crc="b9749a53" name="a52-03-1.42c"/>
+        <part repeat="0x44000">00</part>
+        <part crc="28f48096" name="a52-12.08s"/>
+        <part crc="4d3b16f3" name="a52-13.09s"/>
+        <part crc="90a6f4e8" name="a52-14.10s"/>
+        <part crc="5afc21d0" name="a52-15.37s"/>
+        <part crc="ccf42aee" name="a52-16.38s"/>
+        <part repeat="0x1E000">00</part>
+        <part crc="5b126294" name="a52-04.11v"/>
+        <part crc="78114721" name="a52-06.10v"/>
+        <part crc="4a293745" name="a52-08.09v"/>
+        <part crc="8be7b4db" name="a52-10.08v"/>
+        <part crc="a1a99588" name="a52-05.35v"/>
+        <part crc="0bf420f2" name="a52-07.34v"/>
+        <part crc="39c543b5" name="a52-09.33v"/>
+        <part crc="d1dda6b3" name="a52-11.32v"/>
+        <part repeat="0x24000">00</part>
+        <part crc="0ab2612e" name="a52_17.54c"/>
+    </rom>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            01 00 00 01 C0 00 80 3F FF FF FF FF 00 01 02 80
+            80 80 80 80 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 24 00 00 00 00 00 00 13 14 16 15
+            11 12 00 00 05 06 03 04 02 01 00 00 0D 0E 0B 0C
+            0A 09 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00
+        </part>
+    </rom>
+
+    <!-- Index 3: Hiscore -->
+    <rom index="3" md5="none">
+        <part>
+            01 7C B8 00 00 FF 00 02 00 02 00 01 11 11 00 00
+            00 00 E1 D7 00 82 00 65
+            00 00 E1 88 00 03 00 01
+        </part>
+    </rom>
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="133"></nvram>
+
+    <remark>Onna Sanshirou - Typhoon Gal (Rev 1) (Taito)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

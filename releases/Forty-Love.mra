@@ -1,0 +1,92 @@
+<misterromdescription>
+    <name>Forty-Love</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Forty-Love</series>
+    <year>1984</year>
+    <manufacturer>Taito</manufacturer>
+    <category>Maze</category>
+
+    <setname>40love</setname>
+    <parent>40love</parent>
+    <mameversion>0289</mameversion>
+    <rbf>TaitoZ80</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>4-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>3</num_buttons>
+    <buttons names="P1 Stroke Button,P1 Lob Button,P1 Stance Change Button,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,X,Select,Start,R,L"/>
+
+    <switches default="3F,00,FF">
+        <dip name="Free Play" bits="2" ids="Off,On" values="1,0"/>
+        <dip name="Lives" bits="3,4" ids="1,3,5,6" values="0,3,2,1"/>
+        <dip name="Flip Screen" bits="6" ids="Off,On"/>
+        <dip name="Cabinet" bits="7" ids="Upright,Cocktail"/>
+        <dip name="Coin A" bits="8,11" ids="9C/1C,8C/1C,7C/1C,6C/1C,5C/1C,4C/1C,3C/1C,2C/1C,1C/1C,1C/2C,1C/3C,1C/4C,1C/5C,1C/6C,1C/7C,1C/8C" values="15,14,13,12,11,10,9,8,0,1,2,3,4,5,6,7"/>
+        <dip name="Coin B" bits="12,15" ids="9C/1C,8C/1C,7C/1C,6C/1C,5C/1C,4C/1C,3C/1C,2C/1C,1C/1C,1C/2C,1C/3C,1C/4C,1C/5C,1C/6C,1C/7C,1C/8C" values="15,14,13,12,11,10,9,8,0,1,2,3,4,5,6,7"/>
+        <dip name="Coinage Display" bits="20" ids="Off,On"/>
+        <dip name="Year Display" bits="21" ids="Off,On"/>
+        <dip name="Player Always Wins (Cheat)" bits="22" ids="Off,On" values="1,0"/>
+        <dip name="Coin Slots" bits="23" ids="1,2"/>
+    </switches>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="40love.zip">
+        <part crc="7baca598" name="a30-19.ic1"/>
+        <part crc="a7b4f2cc" name="a30-20.ic2"/>
+        <part crc="49a372e8" name="a30-21.ic3"/>
+        <part crc="0c06d2b3" name="a30-22.ic4"/>
+        <part repeat="0x8000">00</part>
+        <part crc="6dcd186e" name="a30-23.ic5"/>
+        <part crc="590c20c8" name="a30-24.ic6"/>
+        <part repeat="0x3C000">00</part>
+        <part crc="2fc42ee1" name="a30-08.u08"/>
+        <part crc="3a75abce" name="a30-09.u09"/>
+        <part crc="393c4b5b" name="a30-10.u10"/>
+        <part crc="11b2c6d2" name="a30-11.u37"/>
+        <part crc="f7afd475" name="a30-12.u38"/>
+        <part crc="e806630f" name="a30-13.u39"/>
+        <part repeat="0x1C000">00</part>
+        <part crc="15e594cf" name="a30-25.u22"/>
+        <part crc="3a45a205" name="a30-26.u23"/>
+        <part crc="57c67f6f" name="a30-27.u24"/>
+        <part crc="d581d067" name="a30-28.u25"/>
+        <part repeat="0x18000">00</part>
+        <part crc="02deaf40" name="a30-29.u62"/>
+        <part crc="439f3731" name="a30-30.u63"/>
+        <part crc="7ed70e81" name="a30-31.u64"/>
+        <part crc="0434655b" name="a30-32.u65"/>
+        <part repeat="0x18000">00</part>
+        <part crc="55e38cc7" name="a30-15.u03"/>
+        <part crc="13997e20" name="a30-16.u01"/>
+        <part crc="5031f2f3" name="a30-17.u02"/>
+        <part crc="78697c0f" name="a30-18.u13"/>
+        <part repeat="0x3000">00</part>
+        <part crc="c4690279" name="a30-14"/>
+    </rom>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            04 01 00 00 3F 00 FF F3 FF FF FF FF 00 01 02 80
+            80 80 80 80 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 11 12
+            13 14 16 15 03 04 02 01 07 06 00 05 0B 0C 0A 09
+            0F 0E 00 0D 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00
+        </part>
+    </rom>
+
+    <remark>Forty-Love (World) (Taito)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>
