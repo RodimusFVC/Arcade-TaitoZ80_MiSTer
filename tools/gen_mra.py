@@ -46,6 +46,13 @@ class Core(mra_lib.Core):
         "bmcu:mcu": (LUT + 0x4000, 0x800), "mcu": (LUT + 0x4000, 0x800),
     }
     IGNORED_REGIONS = {"plds"}
+    # msisaac (lkg board cfg 3): gfx1 / gfx2 = 4 planes x 0x2000 each (MSB plane first) -> the board's planar store at
+    # gfx A (4 quarters x 0x4000, pixel = {q1, q0, q3, q2}): plane p of gfx1 -> quarter (1, 0, 3, 2)[p] low half (chars
+    # 0-1023), of gfx2 -> the high half (chars 1024-2047; objects 256-511)
+    REGION_OVERRIDE = {"msisaac": {"gfx1": "split", "gfx2": "split"}}
+    REGION_SPLIT = {"msisaac": {
+        "gfx1": [(0x0000, 0x2000, 0x7C000), (0x2000, 0x2000, 0x78000), (0x4000, 0x2000, 0x84000), (0x6000, 0x2000, 0x80000)],
+        "gfx2": [(0x0000, 0x2000, 0x7E000), (0x2000, 0x2000, 0x7A000), (0x4000, 0x2000, 0x86000), (0x6000, 0x2000, 0x82000)]}}
     ROM_OFFCHIP = {r: "DDR3 store (ddr_rom): largest set 498 KB does not fit the free block RAM"
                    for r in ("maincpu_bank", "audiocpu_diag", "rombank", "user1", "data", "gfx", "gfx1", "tiles", "gfx2", "sprites")}
     ROM_PARALLEL = {
@@ -84,13 +91,26 @@ class Core(mra_lib.Core):
     # cyclshtg (MACHINE_NOT_WORKING: MCU a80_18 NO_DUMP, a97_03/04/06 BAD_DUMP) stays out of the normal run: it crashes
     # at 1P start in MAME and on HW (owner 2026-12-03). Its MRA lives in releases/Not Working/ (owner decision);
     # regenerate it on demand with: gen_mra.py "releases/Not Working" cyclshtg (with WORKING_HERE = {"cyclshtg"})
+    # Bronx = the playable Cycle Shooting (bootleg, MCU checks patched out); its parent is in releases/Not Working/, so
+    # Bronx goes to the release root (owner 2026-12-12)
+    FILE_NAME = {"bronx": "Bronx"}
+    # <series> / <category> per parent (was the mra_lib default "Maze" on every set)
+    SERIES_BY_PARENT = {"flstory": ("The FairyLand Story", "Platform"), "onna34ro": ("Onna Sanshirou", "Fighter"),
+                        "rumba": ("Rumba Lumber", "Platform"), "lkage": ("The Legend Of Kage", "Action"),
+                        "bygone": ("Bygone", "Action"), "msisaac": ("Metal Soldier Isaac", "Shooter"),
+                        "wyvernf0": ("Wyvern F-0", "Shooter"), "40love": ("Forty-Love", "Sports"),
+                        "fieldday": ("Field Day", "Sports"), "bigevglf": ("Big Event Golf", "Sports"),
+                        "buggychl": ("Buggy Challenge", "Driving"), "lsasquad": ("Land Sea Air Squad", "Shooter"),
+                        "daikaiju": ("Daikaiju No Gyakushu", "Action"), "nycaptor": ("N.Y. Captor", "Shooter"),
+                        "cyclshtg": ("Cycle Shooting", "Shooter")}
     SKIP = {"victnine": "MRA blocked, set stays in scope (flstory board cfg 3): Cabinet DIP SWA:6,8 is non-contiguous with 3 settings; needs DIP_SPILL_PORT + DIP_LINE_IDS and the top level's DIP line ids (owner decision)"}
     # reference set -> frame its hiscore.dat table is initialised: last boot write in MAME (write tap) + the core's
     # measured boot lag behind MAME in the sim, re-measured 2026-12-03 with the CPU code in the program store
     # (fieldday 8 + 2, flstory 184 + 2, onna34ro 27 + 2, rumba 36 + 1, lkage 4 + 1, bygone 0 + 1, wyvernf0 1 + 0,
     # lsasquad 46 + 2, storming 46 + 2 (lag as lsasquad), daikaiju 41 + 2 (lag as lsasquad; its a027 byte never settles),
     # buggychl 7 + 1); nycaptor 47 + 0 (its table is written by the sub CPU), bronx 144 + 0 (2026-12-03)
-    HISCORE_INIT_FRAME = {"fieldday": 10, "flstory": 186, "onna34ro": 29, "rumba": 37, "lkage": 5, "bygone": 1,
+    # msisaac 3: MAME last init write to e4a5+50 at frame 3 (hiwrites.lua 2026-12-12), sim boot lag 0 (frames 60-900 = MAME)
+    HISCORE_INIT_FRAME = {"msisaac": 3, "fieldday": 10, "flstory": 186, "onna34ro": 29, "rumba": 37, "lkage": 5, "bygone": 1,
                           "wyvernf0": 1, "lsasquad": 48, "storming": 48, "daikaiju": 43, "buggychl": 8,
                           "nycaptor": 47, "bronx": 144}
     FOUR_PLAYERS = True             # the top level feeds players 3 / 4 (joystick_2 / joystick_3, 7-bit control ids)
@@ -116,6 +136,22 @@ class Core(mra_lib.Core):
                 out.append(dict(s, len=n))
                 out.append(dict(s, region="maincpu_bank", src=s["src"] + n, dst=self.MAIN_FIX, len=s["len"] - n))
         return out
+
+    def extra_segments(self, g):
+        """msisaac: its MCU (a34_14) is undumped; our image (tools/msisaac_mcu/: our game part + the Taito framework
+        from the user's lkage.zip + the game's public table from its own a34_11.bin) goes to the MCU EPROM load."""
+        if g["name"] != "msisaac":
+            return []
+        mcu = [dict(region="mcu", dst=0x000, len=0x80, data=bytes(0x80)),
+               dict(region="mcu", dst=0x300, len=0xA0, name="a34_11.bin", crc="40819334", src=0x1DEF, flen=0x4000)]
+        mcu += [dict(region="mcu", dst=a, len=b - a, name="a54-09.53", crc="0e8b8846", src=a, flen=0x800, zip="lkage.zip")
+                for a, b in ((0x420, 0x740), (0x760, 0x780), (0x7F8, 0x800))]
+        from pathlib import Path
+        for line in (Path(__file__).resolve().parent / "msisaac_mcu" / "msisaac_mcu_ours.hex").read_text().splitlines():
+            if line and not line.startswith("#"):
+                a, h = line.split()
+                mcu.append(dict(region="mcu", dst=int(a, 16), len=len(h) // 2, data=bytes.fromhex(h)))
+        return mcu
 
     def flags2(self, g):
         v = self.board(g)

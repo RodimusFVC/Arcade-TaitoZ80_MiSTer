@@ -215,10 +215,12 @@ assign mc68705p3_0_i.ce_4m    = ce_mcu;
 assign mc68705p3_0_i.irq_n    = mcu_irq_n;
 assign mc68705p3_0_i.pa_in    = mcu_pa_in;
 assign mc68705p3_0_i.pb_in    = 8'hFF;
-assign mc68705p3_0_i.pc_in    = mcu_pc_in;
+assign mc68705p3_0_i.pc_in    = {4'hF, mcu_pc_in};     // P3: port C is bits 3:0
 assign mc68705p3_0_i.rom_wr   = 1'b0;
-assign mc68705p3_0_i.rom_addr = 11'd0;
+assign mc68705p3_0_i.rom_addr = 12'd0;
 assign mc68705p3_0_i.rom_data = 8'd0;
+assign mc68705p3_0_i.pd_in    = 8'hFF;              // R3-only fields of the pool type: tied (P3)
+assign mc68705p3_0_i.an_in    = 32'hFFFFFFFF;
 
 wire [7:0] snd_flag = {6'd0, pend2, !pend1};
 

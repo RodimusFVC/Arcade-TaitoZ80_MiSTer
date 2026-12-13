@@ -9,7 +9,7 @@
     <series>The Legend Of Kage</series>
     <year>1984</year>
     <manufacturer>bootleg</manufacturer>
-    <category>Maze</category>
+    <category>Action</category>
 
     <setname>lkagebl1</setname>
     <parent>lkage</parent>
@@ -43,6 +43,18 @@
         <dip name="Difficulty" bits="18,19" ids="Easy,Normal,Hard,Hardest" values="3,2,1,0"/>
     </switches>
 
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            02 00 00 02 7F 00 FF 0B FF FF FF FF 00 01 02 80
+            80 80 80 80 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 13 14 16 15
+            11 12 00 00 05 06 03 04 02 01 00 00 0D 0E 0B 0C
+            0A 09 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00
+        </part>
+    </rom>
+
     <!-- Index 0: ROM -->
     <rom index="0" md5="none" zip="lkagebl1.zip|lkage.zip">
         <part crc="05694f7b" name="ic37_1"/>
@@ -59,18 +71,6 @@
         <part crc="4ef5f073" name="ic96_8"/>
         <part repeat="0x30000">00</part>
         <part crc="17dfbd14" name="a54-10.2"/>
-    </rom>
-
-    <!-- Index 1: Config -->
-    <rom index="1">
-        <part>
-            02 00 00 02 7F 00 FF 0B FF FF FF FF 00 01 02 80
-            80 80 80 80 00 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00 00 00 00 00 00 00 00 00 13 14 16 15
-            11 12 00 00 05 06 03 04 02 01 00 00 0D 0E 0B 0C
-            0A 09 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00
-        </part>
     </rom>
 
     <!-- Index 3: Hiscore -->

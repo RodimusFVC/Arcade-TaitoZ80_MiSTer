@@ -146,13 +146,13 @@ localparam CONF_STR = {
 	"-;",
 	"H8P2,Game Options;",
 	"H6P2O[47:46],Steering,D-pad,Analog stick/wheel,Paddle;",
-	"H6P2O[26:24],Steering sensitivity,1.0x,0.75x,0.5x,0.25x,0.125x,1.25x,1.5x,2.0x;",
+	"H6P2O[62:59],Steering Sensitivity,1.0x,0.75x,0.5x,0.25x,0.125x,1.25x,1.5x,2.0x,2.5x,3.0x,3.5x,4.0x,5.0x,6.0x,7.0x,8.0x;",
 	"H6P2O[27],Steering direction,Normal,Reversed;",
 	"H6P2O[28],Pedals,Digital buttons,Analog;",
 	"H6P2O[29],Pedal axis,Left stick Y,Right stick Y;",
 	"H6P2-,Spinner and mouse always steer;",
 	"H6P2-,Analog pedal: up = gas;",
-	"H7P2O[31:30],Trackball Speed,Normal,Fast,Slow;",
+	"H7P2O[35:32],Trackball Speed,1.0x,0.75x,0.5x,0.25x,0.125x,1.25x,1.5x,2.0x,2.5x,3.0x,3.5x,4.0x,5.0x,6.0x,7.0x,8.0x;",
 	"H3P2-,Artwork (MAME layout views);",
 	"H3P2O[52:49],View,Off,View 1,View 2,View 3,View 4,View 5,View 6,View 7,View 8,View 9,View 10,View 11,View 12,View 13,View 14,View 15;",
 	"H3P2O[53],Backdrop,On,Off;",
@@ -270,6 +270,9 @@ ctl_stick_dirs #(.MODE(0), .THRESH(7'd48)) rstick_3(.stick(joystick_r_analog_3),
 // Wheel: ctl_steer RATE 1 (a stick on a relative dial turns at a rate). Pedal: button 1 or D-pad up ramp by the driver's
 // key delta (15 per frame) to its maximum (FF), or one stick axis (up = gas). Trackball: mouse (P1), stick / D-pad
 // (P1 / P2), mouse x 0.25 and keys 3 counts per frame (driver: sensitivity 30 %, key delta 10).
+// OSD speed (fleet 16 steps, 0.125x-8x, 0 = 1.0x = the earlier default): Steering Sensitivity status[62:59] (ctl_steer SENS4),
+// Trackball Speed status[35:32] for both trackballs (osd_sens / sens_fast; the 3-step speed input held at Normal).
+// The earlier options' bits [26:24] / [31:30] stay unused (old saved settings do not carry a new meaning).
 wire       a_mouse_ev;
 wire [9:0] a_mouse_dx, a_mouse_dy;
 wire [2:0] a_mouse_btn;
@@ -278,9 +281,9 @@ wire a_tick;
 ctl_tick #(.MODE(0)) a_frame_tick(.clk(CLK_SYS), .pause(pause_cpu), .vblank(vblank), .period(18'd0), .tick(a_tick));
 
 wire [7:0] bug_wheel;
-ctl_steer #(.RATE(1'b1)) a_steer
+ctl_steer #(.RATE(1'b1), .SENS4(1'b1)) a_steer
 (
-	.clk(CLK_SYS), .reset(reset), .pause(pause_cpu), .mode(status[47:46]), .sensitivity(status[26:24]),
+	.clk(CLK_SYS), .reset(reset), .pause(pause_cpu), .mode(status[47:46]), .sensitivity(status[61:59]), .sens_fast(status[62]),
 	.reverse(~status[27]), .left(dir1_raw[1]), .right(dir1_raw[0]), .spinner(spinner_0), .mouse_ev(a_mouse_ev),
 	.mouse_dx(a_mouse_dx), .analog_x(joystick_l_analog_0[7:0]), .paddle(paddle_0), .steer_pos(bug_wheel)
 );
@@ -300,14 +303,14 @@ wire [7:0] tb1x, tb1y, tb2x, tb2y;
 /* verilator lint_off PINCONNECTEMPTY */
 ctl_trackball #(.CW(12), .OUT_W(8), .MOUSE_SH(0), .SPIN_SH(0), .STICK_RSH(3), .DPAD_STEP(6), .DZ(12), .LIVE_ANY(0)) a_tb1
 (
-	.clk(CLK_SYS), .reset(reset), .pause(pause_cpu), .rev(2'b10), .unit_sh(2'd1), .base_sh(4'd2), .speed(status[31:30]),
+	.clk(CLK_SYS), .reset(reset), .pause(pause_cpu), .rev(2'b10), .unit_sh(2'd1), .base_sh(4'd2), .speed(2'd0), .osd_sens(status[34:32]), .sens_fast(status[35]),
 	.mouse_ev(a_mouse_ev), .mouse_dx(a_mouse_dx), .mouse_dy(a_mouse_dy), .spinner(9'd0), .quad_ce(2'b00),
 	.quad_dir(2'b00), .tick(a_tick), .stick_en(1'b1), .stick(joystick_l_analog_0), .dpad(dir1_raw),
 	.x(tb1x), .y(tb1y), .dir()
 );
 ctl_trackball #(.CW(12), .OUT_W(8), .MOUSE_SH(0), .SPIN_SH(0), .STICK_RSH(3), .DPAD_STEP(6), .DZ(12), .LIVE_ANY(0)) a_tb2
 (
-	.clk(CLK_SYS), .reset(reset), .pause(pause_cpu), .rev(2'b10), .unit_sh(2'd1), .base_sh(4'd2), .speed(status[31:30]),
+	.clk(CLK_SYS), .reset(reset), .pause(pause_cpu), .rev(2'b10), .unit_sh(2'd1), .base_sh(4'd2), .speed(2'd0), .osd_sens(status[34:32]), .sens_fast(status[35]),
 	.mouse_ev(1'b0), .mouse_dx(10'd0), .mouse_dy(10'd0), .spinner(9'd0), .quad_ce(2'b00),
 	.quad_dir(2'b00), .tick(a_tick), .stick_en(1'b1), .stick(joystick_l_analog_1), .dpad(dir2_raw),
 	.x(tb2x), .y(tb2y), .dir()

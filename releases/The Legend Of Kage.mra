@@ -9,7 +9,7 @@
     <series>The Legend Of Kage</series>
     <year>1984</year>
     <manufacturer>Taito</manufacturer>
-    <category>Maze</category>
+    <category>Action</category>
 
     <setname>lkage</setname>
     <parent>lkage</parent>
@@ -43,6 +43,18 @@
         <dip name="Coin Slots" bits="23" ids="1,2"/>
     </switches>
 
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            02 00 00 00 7F 00 FF 0B FF FF FF FF 00 01 02 80
+            80 80 80 80 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 13 14 16 15
+            11 12 00 00 05 06 03 04 02 01 00 00 0D 0E 0B 0C
+            0A 09 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00
+        </part>
+    </rom>
+
     <!-- Index 0: ROM -->
     <rom index="0" md5="none" zip="lkage.zip">
         <part crc="60fd9734" name="a54-01-2.37"/>
@@ -61,18 +73,6 @@
         <part crc="17dfbd14" name="a54-10.2"/>
         <part repeat="0x3E00">00</part>
         <part crc="0e8b8846" name="a54-09.53"/>
-    </rom>
-
-    <!-- Index 1: Config -->
-    <rom index="1">
-        <part>
-            02 00 00 00 7F 00 FF 0B FF FF FF FF 00 01 02 80
-            80 80 80 80 00 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00 00 00 00 00 00 00 00 00 13 14 16 15
-            11 12 00 00 05 06 03 04 02 01 00 00 0D 0E 0B 0C
-            0A 09 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00
-        </part>
     </rom>
 
     <!-- Index 3: Hiscore -->

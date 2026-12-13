@@ -9,7 +9,7 @@
     <series>Bygone</series>
     <year>1985</year>
     <manufacturer>Taito</manufacturer>
-    <category>Maze</category>
+    <category>Action</category>
 
     <setname>bygone</setname>
     <parent>bygone</parent>
@@ -39,6 +39,18 @@
         <dip name="Invulnerability (Cheat)" bits="22" ids="Off,On" values="1,0"/>
     </switches>
 
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            02 00 00 00 3F 00 FB 0B FF FF FF FF 00 01 02 80
+            80 80 80 80 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 13 14 16 15
+            11 12 00 00 05 06 03 04 02 01 00 00 0D 0E 0B 0C
+            0A 09 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00
+        </part>
+    </rom>
+
     <!-- Index 0: ROM -->
     <rom index="0" md5="none" zip="bygone.zip">
         <part crc="63a3f08b" name="a53_05.ic37"/>
@@ -57,18 +69,6 @@
         <part crc="369722d9" name="a54-10.ic2"/>
         <part repeat="0x3C00">00</part>
         <part crc="0e8b8846" name="a51_09.ic53"/>
-    </rom>
-
-    <!-- Index 1: Config -->
-    <rom index="1">
-        <part>
-            02 00 00 00 3F 00 FB 0B FF FF FF FF 00 01 02 80
-            80 80 80 80 00 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00 00 00 00 00 00 00 00 00 13 14 16 15
-            11 12 00 00 05 06 03 04 02 01 00 00 0D 0E 0B 0C
-            0A 09 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00
-        </part>
     </rom>
 
     <!-- Index 3: Hiscore -->

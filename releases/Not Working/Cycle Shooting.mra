@@ -9,7 +9,7 @@
     <series>Cycle Shooting</series>
     <year>1986</year>
     <manufacturer>Taito</manufacturer>
-    <category>Maze</category>
+    <category>Shooter</category>
 
     <setname>cyclshtg</setname>
     <parent>cyclshtg</parent>
@@ -39,6 +39,18 @@
         <dip name="Infinite Bullets" bits="20" ids="Off,On" values="1,0"/>
     </switches>
 
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            08 90 00 01 FF FB FF CF FF FF FF FF 00 01 02 80
+            80 80 80 80 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 13 00 16 15
+            11 12 00 00 05 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00
+        </part>
+    </rom>
+
     <!-- Index 0: ROM -->
     <rom index="0" md5="none" zip="cyclshtg.zip">
         <part crc="686fac1a" name="a97_01.i17"/>
@@ -63,18 +75,6 @@
         <part crc="91642de8" name="a80_14.u34"/>
         <part crc="96a67c6b" name="a80_13.u33"/>
         <part crc="9ff04c85" name="a80_12.u23"/>
-    </rom>
-
-    <!-- Index 1: Config -->
-    <rom index="1">
-        <part>
-            08 90 00 01 FF FB FF CF FF FF FF FF 00 01 02 80
-            80 80 80 80 00 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00 00 00 00 00 00 00 00 00 13 00 16 15
-            11 12 00 00 05 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00
-        </part>
     </rom>
 
     <remark>Cycle Shooting (Taito)</remark>

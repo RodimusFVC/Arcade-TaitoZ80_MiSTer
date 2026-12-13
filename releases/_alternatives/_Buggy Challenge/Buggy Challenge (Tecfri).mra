@@ -9,7 +9,7 @@
     <series>Buggy Challenge</series>
     <year>1984</year>
     <manufacturer>Taito (Tecfri license)</manufacturer>
-    <category>Maze</category>
+    <category>Driving</category>
 
     <setname>buggychlt</setname>
     <parent>buggychl</parent>
@@ -43,6 +43,18 @@
         <dip name="Coin Slots" bits="23" ids="1,2"/>
     </switches>
 
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            06 10 00 00 FF 00 FF 00 00 FF FF FF 00 01 02 80
+            80 80 80 80 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 13 00 00 06
+            16 00 00 00 11 12 16 15 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00
+        </part>
+    </rom>
+
     <!-- Index 0: ROM -->
     <rom index="0" md5="none" zip="buggychlt.zip|buggychl.zip">
         <part crc="f90ab854" name="bu04.bin"/>
@@ -66,18 +78,6 @@
         <part crc="337a0c14" name="a22-15.115"/>
         <part crc="337a0c14" name="a22-16.116"/>
         <part crc="06a71df0" name="a22-19.31"/>
-    </rom>
-
-    <!-- Index 1: Config -->
-    <rom index="1">
-        <part>
-            06 10 00 00 FF 00 FF 00 00 FF FF FF 00 01 02 80
-            80 80 80 80 00 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00 00 00 00 00 00 00 00 00 13 00 00 06
-            16 00 00 00 11 12 16 15 00 00 00 00 00 00 00 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00
-        </part>
     </rom>
 
     <!-- Index 3: Hiscore -->

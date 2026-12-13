@@ -2,9 +2,12 @@
 //  lkg_board - Taito Legend of Kage board (lkage, lkagea, lkageb, lkagem, lkagebl1-4, bygone)
 //  Copyright (C) 2026 Rodimus
 //  Based on MAME lkage.cpp (Phil Stroffolino, BSD-3-Clause)
+//  Based on MAME msisaac.cpp (Jarek Burczynski, GPL-2.0+)
 //
 //  game_flags2: 0 lkage (2 x YM2203, MCU), 1 lkagem (2 x YM2149, MSM5232, TA7630, MCU), 2 lkagebl (no MCU: the
-//  bootleg's own MCU program is not dumped; its port reads 0xFF), 3 msisaac: not built here (black, CPUs held).
+//  bootleg's own MCU program is not dumped; its port reads 0xFF), 3 msisaac (main Z80 4 MHz, lkagem's sound and MCU
+//  ports; 32 sprites F100-F17F; fixed layer banks / colours, F000 = bg2 text bank; no flip; visible x 0-255, lines
+//  8-247; MCU EPROM = our reconstruction, tools/msisaac_mcu/).
 //  Clock 48 MHz: main Z80 6 MHz (/8), sound Z80 4 MHz, YM2203 4 MHz, YM2149 / MSM5232 2 MHz, 68705 3 MHz (/16),
 //  pixel 6 MHz, raster 384 x 262, visible x 16-255, lines 16-239.
 //  Pools: z80_0 main, z80_1 sound, mc68705p3_0, ay8910_0 / _1 (lkagem). RAM blocks: 0 work RAM 2K (port B hiscore),
@@ -85,8 +88,10 @@ localparam logic [24:0] SND_BASE  = 25'h50000;
 localparam logic [24:0] DATA_BASE = 25'h68000;
 localparam logic [24:0] GFX_BASE  = 25'h78000;
 
-wire built   = game_flags2 <= 8'd2;
+wire built   = game_flags2 <= 8'd3;
 wire msmv    = game_flags2 == 8'd1;
+wire msv     = game_flags2 == 8'd3;                   // msisaac
+wire msnd    = msmv || msv;                           // lkagem's sound board and MCU ports
 wire has_mcu = game_flags2 != 8'd2;
 wire run_rst = reset || !built;
 
@@ -147,12 +152,12 @@ end
 
 wire [8:0] hs_start = 9'd288 + {{5{h_adj[3]}}, h_adj};
 wire [8:0] vs_start = 9'd250 + {{5{v_adj[3]}}, v_adj};
-wire       hb_now   = hcnt < 9'd16 || hcnt[8];
-wire       vb_now   = vcnt < 9'd16 || vcnt > 9'd239;
+wire       hb_now   = msv ? hcnt[8] : hcnt < 9'd16 || hcnt[8];
+wire       vb_now   = msv ? vcnt < 9'd8 || vcnt > 9'd247 : vcnt < 9'd16 || vcnt > 9'd239;
 wire       hs_now   = hcnt >= hs_start && hcnt < hs_start + 9'd32;
 wire       vs_now   = vcnt >= vs_start && vcnt < vs_start + 9'd4;
 wire       line_start = ce_pix && hcnt == 9'd383;
-wire       vblank_irq = line_start && vcnt == 9'd239;
+wire       vblank_irq = line_start && vcnt == (msv ? 9'd247 : 9'd239);
 
 /////////////////////////////  Main CPU  /////////////////////////////
 
@@ -174,10 +179,11 @@ wire sel_ram  = ma[15:11] == 5'b11100;
 wire sel_pal  = ma[15:11] == 5'b11101;
 wire sel_vreg = ma[15:2] == 14'h3C00;
 wire sel_scrl = ma >= 16'hF0C0 && ma <= 16'hF0C5;
-wire sel_spr  = msmv ? (ma[15:6] == 10'h3C4 || ma[15:5] == 11'h78B) : ma >= 16'hF100 && ma <= 16'hF15F;
+wire sel_spr  = msmv ? (ma[15:6] == 10'h3C4 || ma[15:5] == 11'h78B) : msv ? ma[15:7] == 9'h1E2 :
+                ma >= 16'hF100 && ma <= 16'hF15F;
 wire sel_vram = ma >= 16'hF400;
-wire sel_mcud = has_mcu && (msmv ? ma == 16'hF0E0 : ma == 16'hF062);
-wire sel_mcus = msmv ? ma == 16'hF0E1 : ma == 16'hF087;
+wire sel_mcud = has_mcu && (msnd ? ma == 16'hF0E0 : ma == 16'hF062);
+wire sel_mcus = msnd ? ma == 16'hF0E1 : ma == 16'hF087;
 wire sel_exr  = msmv && ma == 16'hF0A0;
 wire sel_wdog = ma == 16'hF0A3;
 wire [6:0] spr_wa = msmv ? (ma[6] ? {2'b10, ma[4:0]} : {1'b0, ma[5:0]}) : ma[6:0];
@@ -187,7 +193,7 @@ logic [7:0] scrl [0:5];
 logic [7:0] exr_lo = 8'd0, exr_hi = 8'd0;
 
 // data ROM: main CPU I/O reads 0x4000-0x7FFF (lkage), the f0a0 window (lkagem)
-wire        d_rd   = (m_iord && ma[15:14] == 2'b01 && !msmv) || (m_rd && sel_exr);
+wire        d_rd   = (m_iord && ma[15:14] == 2'b01 && !msnd) || (m_rd && sel_exr);
 wire [13:0] d_off  = msmv ? {exr_hi[5:0], exr_lo} : ma[13:0];
 logic [7:0] d_q;
 logic       d_wait_n;
@@ -225,10 +231,12 @@ assign mc68705p3_0_i.ce_4m    = ce_mcu;
 assign mc68705p3_0_i.irq_n    = mcu_irq_n;
 assign mc68705p3_0_i.pa_in    = mcu_pa_in;
 assign mc68705p3_0_i.pb_in    = 8'hFF;
-assign mc68705p3_0_i.pc_in    = mcu_pc_in;
+assign mc68705p3_0_i.pc_in    = {4'hF, mcu_pc_in};     // P3: port C is bits 3:0
 assign mc68705p3_0_i.rom_wr   = 1'b0;
-assign mc68705p3_0_i.rom_addr = 11'd0;
+assign mc68705p3_0_i.rom_addr = 12'd0;
 assign mc68705p3_0_i.rom_data = 8'd0;
+assign mc68705p3_0_i.pd_in    = 8'hFF;              // R3-only fields of the pool type: tied (P3)
+assign mc68705p3_0_i.an_in    = 32'hFFFFFFFF;
 
 logic [7:0] latch1 = 8'd0;
 logic       pend1 = 1'b0;
@@ -287,7 +295,7 @@ always_ff @(posedge clk) begin
 end
 
 assign z80_0_i.reset_n = !m_rst;
-assign z80_0_i.ce      = ce6;
+assign z80_0_i.ce      = msv ? ce4 : ce6;
 assign z80_0_i.wait_n  = m_wait_n && d_wait_n;
 assign z80_0_i.int_n   = !m_irq;
 assign z80_0_i.nmi_n   = 1'b1;
@@ -322,19 +330,19 @@ wire s_rd_stb = s_rd && !s_rd_q;
 
 // lkage: 0000-7fff ROM, 8000 RAM, 9000 / a000 YM2203, b000 latch, b001 / b002 NMI on / off
 // lkagem: 0000-3fff ROM, 4000 RAM, 8000 / 8002 YM2149, 8010 MSM5232, 8020 volume, c000 latch, c001 / c002 NMI
-wire s_sel_rom = msmv ? (sa[15:14] == 2'b00 || sa[15:12] == 4'hE) : (!sa[15] || sa[15:12] == 4'hE);
+wire s_sel_rom = msnd ? (sa[15:14] == 2'b00 || sa[15:12] == 4'hE) : (!sa[15] || sa[15:12] == 4'hE);
 wire s_fix     = s_sel_rom && sa[15:14] != 2'b11;   // program store; e000 (empty socket) via DDR3
 assign prog_a = {16'd0, sa, ma};
-wire s_sel_ram = msmv ? sa[15:11] == 5'b01000 : sa[15:11] == 5'b10000;
-wire s_sel_y1  = !msmv && sa[15:1] == 15'h4800;
-wire s_sel_y2  = !msmv && sa[15:1] == 15'h5000;
-wire s_sel_lat = msmv ? sa == 16'hC000 : sa == 16'hB000;
-wire s_sel_nme = msmv ? sa == 16'hC001 : sa == 16'hB001;
-wire s_sel_nmd = msmv ? sa == 16'hC002 : sa == 16'hB002;
-wire s_sel_ay0 = msmv && sa[15:1] == 15'h4000;
-wire s_sel_ay1 = msmv && sa[15:1] == 15'h4001;
-wire s_sel_msm = msmv && sa[15:4] == 12'h801 && sa[3:0] <= 4'hD;
-wire s_sel_vol = msmv && sa == 16'h8020;
+wire s_sel_ram = msnd ? sa[15:11] == 5'b01000 : sa[15:11] == 5'b10000;
+wire s_sel_y1  = !msnd && sa[15:1] == 15'h4800;
+wire s_sel_y2  = !msnd && sa[15:1] == 15'h5000;
+wire s_sel_lat = msnd ? sa == 16'hC000 : sa == 16'hB000;
+wire s_sel_nme = msnd ? sa == 16'hC001 : sa == 16'hB001;
+wire s_sel_nmd = msnd ? sa == 16'hC002 : sa == 16'hB002;
+wire s_sel_ay0 = msnd && sa[15:1] == 15'h4000;
+wire s_sel_ay1 = msnd && sa[15:1] == 15'h4001;
+wire s_sel_msm = msnd && sa[15:4] == 12'h801 && sa[3:0] <= 4'hD;
+wire s_sel_vol = msnd && sa == 16'h8020;
 
 logic [7:0] s_rom_q;
 logic       s_wait_n;
@@ -354,7 +362,7 @@ always_ff @(posedge clk) begin
     end
     else begin
         if (!pause) tmr <= (tmr == 20'd799999) ? 20'd0 : tmr + 20'd1;
-        if (msmv && !pause && tmr == 20'd799999) s_irq <= 1'b1;
+        if (msnd && !pause && tmr == 20'd799999) s_irq <= 1'b1;
         else if (s_ack) s_irq <= 1'b0;
         if (s_wr_stb && s_sel_nme) nmi_en <= 1'b1;
         if (s_wr_stb && s_sel_nmd) nmi_en <= 1'b0;
@@ -377,7 +385,7 @@ end
 assign z80_1_i.reset_n = !m_rst;
 assign z80_1_i.ce      = ce4;
 assign z80_1_i.wait_n  = s_wait_n;
-assign z80_1_i.int_n   = msmv ? !s_irq : ym2203_0_o.irq_n;
+assign z80_1_i.int_n   = msnd ? !s_irq : ym2203_0_o.irq_n;
 assign z80_1_i.nmi_n   = !(pend1 && nmi_en);
 assign z80_1_i.di      = s_di;
 
@@ -385,7 +393,7 @@ assign z80_1_i.di      = s_di;
 wire y1_bus = (s_wr || s_rd) && s_sel_y1;
 wire y2_bus = (s_wr || s_rd) && s_sel_y2;
 
-assign ym2203_0_i.rst    = run_rst || msmv;
+assign ym2203_0_i.rst    = run_rst || msnd;
 assign ym2203_0_i.ce     = ce4;
 assign ym2203_0_i.ic_n   = 1'b1;
 assign ym2203_0_i.cs_n   = !y1_bus;
@@ -396,7 +404,7 @@ assign ym2203_0_i.din    = z80_1_o.dout;
 assign ym2203_0_i.ioa_in = 8'hFF;
 assign ym2203_0_i.iob_in = 8'hFF;
 
-assign ym2203_1_i.rst    = run_rst || msmv;
+assign ym2203_1_i.rst    = run_rst || msnd;
 assign ym2203_1_i.ce     = ce4;
 assign ym2203_1_i.ic_n   = 1'b1;
 assign ym2203_1_i.cs_n   = !y2_bus;
@@ -411,7 +419,7 @@ assign ym2203_1_i.iob_in = 8'hFF;
 wire ay0_wr = s_wr_stb && s_sel_ay0;
 wire ay1_wr = s_wr_stb && s_sel_ay1;
 
-assign ay8910_0_i.rst    = run_rst || !msmv;
+assign ay8910_0_i.rst    = run_rst || !msnd;
 assign ay8910_0_i.ce     = ce2;
 assign ay8910_0_i.sel    = 1'b1;
 assign ay8910_0_i.bdir   = ay0_wr;
@@ -422,7 +430,7 @@ assign ay8910_0_i.ioa_in = 8'hFF;
 assign ay8910_0_i.iob_in = 8'hFF;
 assign ay8910_0_i.ym     = 1'b1;
 
-assign ay8910_1_i.rst    = run_rst || !msmv;
+assign ay8910_1_i.rst    = run_rst || !msnd;
 assign ay8910_1_i.ce     = ce2;
 assign ay8910_1_i.sel    = 1'b1;
 assign ay8910_1_i.bdir   = ay1_wr;
@@ -434,7 +442,7 @@ assign ay8910_1_i.iob_in = 8'hFF;
 assign ay8910_1_i.ym     = 1'b1;
 
 wire msm_bus = s_wr && s_sel_msm;
-assign msm5232_0_i.rst    = run_rst || !msmv;
+assign msm5232_0_i.rst    = run_rst || !msnd;
 assign msm5232_0_i.ce     = ce2;
 assign msm5232_0_i.sreset = 1'b0;
 assign msm5232_0_i.cs_n   = !msm_bus;
@@ -457,7 +465,7 @@ wire signed [17:0] msm_g1 = $signed(msm5232_0_o.g1_2) + $signed(msm5232_0_o.g1_4
 wire signed [17:0] msm_g2 = $signed(msm5232_0_o.g2_2) + $signed(msm5232_0_o.g2_4) + $signed(msm5232_0_o.g2_8)
                           + $signed(msm5232_0_o.g2_16);
 
-assign ta7630_0_i.rst    = run_rst || !msmv;
+assign ta7630_0_i.rst    = run_rst || !msnd;
 assign ta7630_0_i.vol    = {vol_a1, vol_a0, vol1, vol0};
 assign ta7630_0_i.snd_in = {ay8910_1_o.mix, ay8910_0_o.mix, msm_g2, msm_g1};
 
@@ -470,7 +478,7 @@ always_comb begin
            * 24'sd19;
     p_fm  = ($signed(ym2203_0_o.fm) + $signed(ym2203_1_o.fm)) * 24'sd51;
     p_ay  = ($signed(ta7630_0_o.snd_out[53:36]) + $signed(ta7630_0_o.snd_out[71:54])) * 24'sd26;
-    if (msmv) mix_sum = $signed(ta7630_0_o.snd_out[17:0]) + $signed(ta7630_0_o.snd_out[35:18]) + $signed(p_ay[23:7]);
+    if (msnd) mix_sum = $signed(ta7630_0_o.snd_out[17:0]) + $signed(ta7630_0_o.snd_out[35:18]) + $signed(p_ay[23:7]);
     else      mix_sum = $signed(p_ssg[23:7]) + $signed(p_fm[23:7]);
 end
 
@@ -486,7 +494,7 @@ assign audio_r = audio_l;
 logic       lb_we2, lb_we3;
 logic [8:0] lb_wa;
 logic [7:0] lb_wd2, lb_wd3;
-wire  [7:0] dx  = crt_flip ? 8'd15 - hcnt[7:0] : hcnt[7:0];        // mirror inside x 16-255
+wire  [7:0] dx  = crt_flip ? (msv ? 8'd255 : 8'd15) - hcnt[7:0] : hcnt[7:0];   // mirror inside x 16-255 (msisaac 0-255)
 wire  [8:0] lb_ra = {vcnt[0], dx};
 
 logic [11:0] vr4_a;
@@ -550,10 +558,10 @@ logic [8:0] rv = 9'd0;
 wire  [8:0] rv_next = (vcnt >= 9'd260) ? vcnt - 9'd260 : vcnt + 9'd2;
 always_ff @(posedge clk) if (line_start) rv <= rv_next;
 wire  [7:0] ry      = crt_flip ? 8'd255 - rv[7:0] : rv[7:0];
-wire        rv_vis  = rv_next >= 9'd16 && rv_next <= 9'd239;
+wire        rv_vis  = msv ? rv_next >= 9'd8 && rv_next <= 9'd247 : rv_next >= 9'd16 && rv_next <= 9'd239;
 
-wire flip_x = !vreg[2][0];
-wire flip_y = !vreg[2][1];
+wire flip_x = !msv && !vreg[2][0];
+wire flip_y = !msv && !vreg[2][1];
 
 typedef struct packed {
     logic        spr;
@@ -645,15 +653,19 @@ item_t       nxt_new;
 // layer parameters
 wire  [7:0] l_sx   = layer == 2'd0 ? scrl[4] : layer == 2'd1 ? scrl[2] : scrl[0];
 wire  [7:0] l_sy   = layer == 2'd0 ? scrl[5] : layer == 2'd1 ? scrl[3] : scrl[1];
-wire  [7:0] l_dx   = layer == 2'd0 ? 8'd5 : layer == 2'd1 ? 8'd3 : 8'd1;      // -dx
+wire  [7:0] l_dx   = msv ? (layer == 2'd0 ? 8'd11 : layer == 2'd1 ? 8'd13 : 8'd9)    // msisaac scroll x offsets: bg 11, bg2 13, fg 9
+                   : layer == 2'd0 ? 8'd5 : layer == 2'd1 ? 8'd3 : 8'd1;      // -dx
 wire  [7:0] l_dxf  = layer == 2'd0 ? 8'd27 : layer == 2'd1 ? 8'd25 : 8'd23;   // dx when flipped
-wire  [9:0] l_pal  = (layer == 2'd0 ? 10'h300 : layer == 2'd1 ? 10'h200 : 10'h100) + {2'b00, vreg[1][7:4], 4'd0};
-wire  [2:0] l_pri  = layer == 2'd0 ? 3'd1 : layer == 2'd1 ? (vreg[1][1] ? 3'd2 : 3'd4) : 3'd4;
-wire        l_on   = layer == 2'd0 ? vreg[2][6] : layer == 2'd1 ? vreg[2][5] : vreg[2][4];
+wire  [9:0] l_pal  = (layer == 2'd0 ? 10'h300 : layer == 2'd1 ? 10'h200 : 10'h100) + (msv ? 10'd0 : {2'b00, vreg[1][7:4], 4'd0});
+wire  [2:0] l_pri  = layer == 2'd0 ? 3'd1 : layer == 2'd1 ? (msv || vreg[1][1] ? 3'd2 : 3'd4) : 3'd4;
+wire        l_on   = msv || (layer == 2'd0 ? vreg[2][6] : layer == 2'd1 ? vreg[2][5] : vreg[2][4]);
 wire  [7:0] l_ty   = flip_y ? 8'd255 - (ry - l_sy) : ry + l_sy;
 wire  [7:0] l_val  = 8'd16 - l_dxf + l_sx;                                     // flipped x offset
 wire  [7:0] l_tile = pr_o[4].b_q;
-wire [10:0] l_code = layer == 2'd0 ? {3'd0, l_tile} + (vreg[1][3] ? 11'h500 : 11'h100)
+// msisaac: bg = gfx2 char 0x100 + n (combined 0x500 + n), bg2 = gfx1 / gfx2 by F000 bit 3, fg = gfx1 char n
+wire [10:0] l_code = msv ? (layer == 2'd0 ? 11'h500 + {3'd0, l_tile} : layer == 2'd1 ? {vreg[0][3], 2'b00, l_tile}
+                                                                                     : {3'd0, l_tile})
+                   : layer == 2'd0 ? {3'd0, l_tile} + (vreg[1][3] ? 11'h500 : 11'h100)
                    : layer == 2'd1 ? {2'b00, vreg[0][2], l_tile}
                    : {vreg[0][1], 2'b00, l_tile};
 wire  [4:0] col_i  = k_iss[4:0];
@@ -671,7 +683,8 @@ wire        islot = k_iss[0];
 
 // sprite fields
 wire        s_h2   = sb2[3];
-wire  [8:0] s_sx   = flip_x ? {1'b0, 8'd0 - sb0} + {1'b0, msmv ? 8'd252 : 8'd242} : {1'b0, sb0 + (msmv ? 8'd8 : 8'd242)};
+wire  [8:0] s_sx   = flip_x ? {1'b0, 8'd0 - sb0} + {1'b0, msmv ? 8'd252 : 8'd242} :
+                     {1'b0, sb0 + (msmv ? 8'd8 : msv ? 8'd0 : 8'd242)};
 wire  [9:0] s_syn  = 10'd255 - (s_h2 ? 10'd32 : 10'd16) - {2'b00, sb1};
 wire  [9:0] s_sy   = flip_y ? 10'd254 - (s_h2 ? 10'd32 : 10'd16) - s_syn : s_syn;
 wire  [9:0] s_dy   = {2'b00, ry} - s_sy;
@@ -760,7 +773,7 @@ always_ff @(posedge clk) begin
             ps <= P_T_ISSUE;
         end
 
-        // sprites, RAM order 0..23
+        // sprites, RAM order 0..23 (msisaac 0..31)
         P_S_B0: begin vr6_a <= {sk[4:0], 2'b00}; ps <= P_S_B1; end
         P_S_B1: begin vr6_a <= {sk[4:0], 2'b01}; ps <= P_S_B2; end
         P_S_B2: begin vr6_a <= {sk[4:0], 2'b10}; sb0 <= pr_o[6].b_q; ps <= P_S_B3; end
@@ -771,7 +784,7 @@ always_ff @(posedge clk) begin
         end
         P_S_REQ: begin
             // sb2 = attribute, q = code
-            if (vreg[2][7] && s_dy < (s_h2 ? 10'd32 : 10'd16)) begin
+            if ((msv || vreg[2][7]) && s_dy < (s_h2 ? 10'd32 : 10'd16)) begin
                 srow <= s_r;
                 sfx  <= sb2[0] ^ flip_x;
                 sxs  <= {1'b0, s_sx[7:0]};
@@ -783,7 +796,7 @@ always_ff @(posedge clk) begin
                 sgot <= 8'd0;
                 ps   <= P_S_WAIT;
             end
-            else if (sk == 7'd23) ps <= P_DONE;
+            else if (sk == (msv ? 7'd31 : 7'd23)) ps <= P_DONE;
             else begin sk <= sk + 7'd1; ps <= P_S_B0; end
         end
         P_S_WAIT: begin
@@ -794,13 +807,13 @@ always_ff @(posedge clk) begin
                 nxt_new.wide  = 1'b1;
                 nxt_new.wrap  = 1'b0;
                 nxt_new.trans = 1'b1;
-                nxt_new.sbit  = sb2[7];
+                nxt_new.sbit  = sb2[7] && !msv;               // msisaac: bit 7 is colour
                 nxt_new.pri   = 3'd0;
                 nxt_new.x     = {1'b0, sxs[7:0]};
-                nxt_new.base  = {3'b000, sb2[6:4], 4'd0};
+                nxt_new.base  = {2'b00, sb2[7] && msv, sb2[6:4], 4'd0};
                 nxt_new.pens  = {row8(sw[4], sw[5], sw[6], sw[7], srow[2:0]), row8(sw[0], sw[1], sw[2], sw[3], srow[2:0])};
                 nxt_push = 1'b1;
-                if (sk == 7'd23) ps <= P_DONE;
+                if (sk == (msv ? 7'd31 : 7'd23)) ps <= P_DONE;
                 else begin sk <= sk + 7'd1; ps <= P_S_B0; end
             end
         end

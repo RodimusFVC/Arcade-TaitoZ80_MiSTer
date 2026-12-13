@@ -6,10 +6,10 @@
     <version></version>
     <alternative></alternative>
     <platform></platform>
-    <series>Onna Sanshirou - Typhoon Gal</series>
+    <series>Onna Sanshirou</series>
     <year>1985</year>
     <manufacturer>bootleg</manufacturer>
-    <category>Maze</category>
+    <category>Fighter</category>
 
     <setname>onna34roa</setname>
     <parent>onna34ro</parent>
@@ -45,6 +45,18 @@
         <dip name="Coinage" bits="23" ids="A and B,A only" values="1,0"/>
     </switches>
 
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            01 00 00 02 C0 00 80 3F FF FF FF FF 00 01 02 80
+            80 80 80 80 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 24 00 00 00 00 00 00 13 14 16 15
+            11 12 00 00 05 06 03 04 02 01 00 00 0D 0E 0B 0C
+            0A 09 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00
+        </part>
+    </rom>
+
     <!-- Index 0: ROM -->
     <rom index="0" md5="none" zip="onna34roa.zip|onna34ro.zip">
         <part crc="e4587b85" name="ry-08.rom"/>
@@ -65,18 +77,6 @@
         <part crc="0bf420f2" name="a52-07.34v"/>
         <part crc="39c543b5" name="a52-09.33v"/>
         <part crc="d1dda6b3" name="a52-11.32v"/>
-    </rom>
-
-    <!-- Index 1: Config -->
-    <rom index="1">
-        <part>
-            01 00 00 02 C0 00 80 3F FF FF FF FF 00 01 02 80
-            80 80 80 80 00 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00 00 24 00 00 00 00 00 00 13 14 16 15
-            11 12 00 00 05 06 03 04 02 01 00 00 0D 0E 0B 0C
-            0A 09 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00
-        </part>
     </rom>
 
     <!-- Index 3: Hiscore -->

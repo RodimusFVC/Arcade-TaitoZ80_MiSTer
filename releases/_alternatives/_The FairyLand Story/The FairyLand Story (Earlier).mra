@@ -9,7 +9,7 @@
     <series>The FairyLand Story</series>
     <year>1985</year>
     <manufacturer>Taito</manufacturer>
-    <category>Maze</category>
+    <category>Platform</category>
 
     <setname>flstoryo</setname>
     <parent>flstory</parent>
@@ -43,6 +43,18 @@
         <dip name="Coin Slots" bits="23" ids="1,2"/>
     </switches>
 
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            01 00 00 00 EC 00 F8 3F FF FF FF FF 00 01 02 80
+            80 80 80 80 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 13 14 16 15
+            11 12 00 00 05 06 03 04 00 00 00 00 0D 0E 0B 0C
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00
+        </part>
+    </rom>
+
     <!-- Index 0: ROM -->
     <rom index="0" md5="none" zip="flstoryo.zip|flstory.zip">
         <part crc="f03fc969" name="cpu-a45.15"/>
@@ -62,18 +74,6 @@
         <part crc="fc382bd1" name="vid-a45.21"/>
         <part repeat="0x24000">00</part>
         <part crc="7d2cdd9b" name="a45-20.mcu"/>
-    </rom>
-
-    <!-- Index 1: Config -->
-    <rom index="1">
-        <part>
-            01 00 00 00 EC 00 F8 3F FF FF FF FF 00 01 02 80
-            80 80 80 80 00 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00 00 00 00 00 00 00 00 00 13 14 16 15
-            11 12 00 00 05 06 03 04 00 00 00 00 0D 0E 0B 0C
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00
-        </part>
     </rom>
 
     <!-- Index 3: Hiscore -->

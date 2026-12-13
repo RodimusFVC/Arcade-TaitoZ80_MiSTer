@@ -221,6 +221,7 @@ chip_pool_pkg::z80r_i_t z80_2_i;
 chip_pool_pkg::z80r_o_t z80_2_o;
 chip_pool_pkg::mc68705p3_i_t mc68705p3_0_i;
 chip_pool_pkg::mc68705p3_o_t mc68705p3_0_o;
+logic [3:0] mcu_pc_out, mcu_pc_ddr;
 chip_pool_pkg::ay8910_i_t ay8910_0_i;
 chip_pool_pkg::ay8910_o_t ay8910_0_o;
 chip_pool_pkg::ay8910_i_t ay8910_1_i;
@@ -283,7 +284,7 @@ always_comb begin
         default: ;
     endcase
     mc68705p3_0_i.rom_wr   = mcu_rom_wr;
-    mc68705p3_0_i.rom_addr = ioctl_addr[10:0];
+    mc68705p3_0_i.rom_addr = {1'b0, ioctl_addr[10:0]};
     mc68705p3_0_i.rom_data = ioctl_dout;
 end
 
@@ -348,9 +349,12 @@ mc68705p3 mc68705p3_0
     .clk(clk), .ce_4m(mc68705p3_0_i.ce_4m), .reset(mc68705p3_0_i.reset), .irq_n(mc68705p3_0_i.irq_n),
     .pa_in(mc68705p3_0_i.pa_in), .pa_out(mc68705p3_0_o.pa_out), .pa_latch_out(mc68705p3_0_o.pa_latch_out), .pa_wr_stb(mc68705p3_0_o.pa_wr_stb),
     .pb_in(mc68705p3_0_i.pb_in), .pb_out(mc68705p3_0_o.pb_out), .pb_ddr(mc68705p3_0_o.pb_ddr),
-    .pc_in(mc68705p3_0_i.pc_in), .pc_out(mc68705p3_0_o.pc_out), .pc_ddr(mc68705p3_0_o.pc_ddr),
-    .rom_wr(mc68705p3_0_i.rom_wr), .rom_addr(mc68705p3_0_i.rom_addr), .rom_data(mc68705p3_0_i.rom_data)
+    .pc_in(mc68705p3_0_i.pc_in[3:0]), .pc_out(mcu_pc_out), .pc_ddr(mcu_pc_ddr),
+    .pd_in(mc68705p3_0_i.pd_in), .an_in(mc68705p3_0_i.an_in),
+    .rom_wr(mc68705p3_0_i.rom_wr), .rom_addr(mc68705p3_0_i.rom_addr[10:0]), .rom_data(mc68705p3_0_i.rom_data)
 );
+assign mc68705p3_0_o.pc_out = {4'h0, mcu_pc_out};               // P3: port C is 4 bits
+assign mc68705p3_0_o.pc_ddr = {4'h0, mcu_pc_ddr};
 
 // ay8910_0: YM2149 / AY-3-8910 (TYPE 4: ym from the board, taken during rst). Users: fls, lkg, wyv, ftl, bev, bug, lsa, nyc
 ay8910sv_fleet #(.TYPE(4)) ay8910_0

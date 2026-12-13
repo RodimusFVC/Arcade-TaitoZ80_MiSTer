@@ -301,10 +301,12 @@ assign mc68705p3_0_i.ce_4m    = ce_mcu;
 assign mc68705p3_0_i.irq_n    = !host_flag;
 assign mc68705p3_0_i.pa_in    = latch_driven ? host_latch : 8'hFF;
 assign mc68705p3_0_i.pb_in    = 8'hFF;
-assign mc68705p3_0_i.pc_in    = {2'b11, !mcu_flag, host_flag};
+assign mc68705p3_0_i.pc_in    = {6'b111111, !mcu_flag, host_flag};   // P3: port C is bits 3:0
 assign mc68705p3_0_i.rom_wr   = 1'b0;
-assign mc68705p3_0_i.rom_addr = 11'd0;
+assign mc68705p3_0_i.rom_addr = 12'd0;
 assign mc68705p3_0_i.rom_data = 8'd0;
+assign mc68705p3_0_i.pd_in    = 8'hFF;              // R3-only fields of the pool type: tied (P3)
+assign mc68705p3_0_i.an_in    = 32'hFFFFFFFF;
 
 /////////////////////////////  Sound CPU  /////////////////////////////
 

@@ -9,7 +9,7 @@
     <series>Rumba Lumber</series>
     <year>1984</year>
     <manufacturer>Taito</manufacturer>
-    <category>Maze</category>
+    <category>Platform</category>
 
     <setname>rumba</setname>
     <parent>rumba</parent>
@@ -46,6 +46,18 @@
         <dip name="Unknown" bits="23" ids="Off,On" values="1,0"/>
     </switches>
 
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            01 10 00 04 FC 00 E3 CF FF FF FF FF 00 01 02 80
+            80 80 80 80 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 13 14 16 15
+            11 12 00 00 05 06 03 04 02 01 00 00 0D 0E 0B 0C
+            0A 09 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00
+        </part>
+    </rom>
+
     <!-- Index 0: ROM -->
     <rom index="0" md5="none" zip="rumba.zip">
         <part crc="4bea6e18" name="a23_01-1.bin"/>
@@ -62,18 +74,6 @@
         <part crc="b40db231" name="a23_05.bin"/>
         <part repeat="0x3C000">00</part>
         <part crc="fddc99ce" name="a23_11.bin"/>
-    </rom>
-
-    <!-- Index 1: Config -->
-    <rom index="1">
-        <part>
-            01 10 00 04 FC 00 E3 CF FF FF FF FF 00 01 02 80
-            80 80 80 80 00 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00 00 00 00 00 00 00 00 00 13 14 16 15
-            11 12 00 00 05 06 03 04 02 01 00 00 0D 0E 0B 0C
-            0A 09 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00
-        </part>
     </rom>
 
     <!-- Index 3: Hiscore -->
